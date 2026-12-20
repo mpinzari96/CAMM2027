@@ -4,7 +4,7 @@ Official registration and information website for the **CAMM Conference 2027** (
 
 ## Event Details
 
-- **Dates**: January 22-23, 2027
+- **Dates**: April 16-17, 2027
 - **Location**: Bible Baptist Church, Sacramento, CA
 - **Contact**: (916) 822-1472
 

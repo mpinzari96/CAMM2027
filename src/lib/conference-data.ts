@@ -5,10 +5,10 @@ export const conferenceData = {
     "Two days of inspiration, fellowship, and practical, hands-on training for advancing God's kingdom through media ministry.",
   year: 2027,
   dates: {
-    start: "January 22, 2027",
-    end: "January 23, 2027",
-    display: "January 22-23, 2027",
-    shortDisplay: "JAN 22-23, 2027",
+    start: "April 16, 2027",
+    end: "April 17, 2027",
+    display: "April 16-17, 2027",
+    shortDisplay: "APR 16-17, 2027",
     days: 2,
   },
   venue: {
@@ -38,7 +38,7 @@ export const conferenceData = {
         id: "regular" as const,
         price: 250,
         priceLabel: "$250",
-        windowLabel: "January 2 – January 22",
+        windowLabel: "January 2 – April 16",
         detail: "Standard registration",
       },
     ],
@@ -119,9 +119,9 @@ export const conferenceData = {
 
   schedule: {
     day1: {
-      date: "January 22, 2027",
+      date: "April 16, 2027",
       dayLabel: "Day 1",
-      shortDate: "January 22",
+      shortDate: "April 16",
       dayOfWeek: "Friday",
       theme: "An Introduction to Media Production in the Church Setting",
       events: [
@@ -238,9 +238,9 @@ export const conferenceData = {
       ],
     },
     day2: {
-      date: "January 23, 2027",
+      date: "April 17, 2027",
       dayLabel: "Day 2",
-      shortDate: "January 23",
+      shortDate: "April 17",
       dayOfWeek: "Saturday",
       theme: "Excel at Live Church Service Streaming",
       events: [
@@ -376,7 +376,7 @@ export const conferenceData = {
     {
       question: "How much does registration cost?",
       answer:
-        "Early registration is $199 from October 31 through January 2. The price increases to $250 on January 2, through January 22.",
+        "Early registration is $199 from October 31 through January 2. The price increases to $250 on January 2, through April 16.",
     },
     {
       question: "Are meals included in registration?",
@@ -445,6 +445,6 @@ export function getPricingState(now = new Date()): PricingState {
   return {
     highlightedId: "regular",
     badge: "Current price",
-    urgencyLine: "Early registration ended January 2. Current price is $250 through January 22.",
+    urgencyLine: "Early registration ended January 2. Current price is $250 through April 16.",
   };
 }
