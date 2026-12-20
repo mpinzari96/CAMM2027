@@ -25,6 +25,11 @@ import {
 } from "lucide-react";
 import { conferenceData, getPricingState } from "@/lib/conference-data";
 import { ConferenceHeroVideo } from "@/components/conference-video";
+import {
+  RescheduleBanner,
+  RescheduleBannerSpacer,
+  useSiteHeaderOffset,
+} from "@/components/reschedule-banner";
 
 const iconMap: Record<string, React.ElementType> = {
   Video,
@@ -60,6 +65,7 @@ export default function CAMMConference2027() {
   const [iframeBlocked, setIframeBlocked] = React.useState(false);
   const [iframeLoading, setIframeLoading] = React.useState(true);
   const iframeRef = React.useRef<HTMLIFrameElement>(null);
+  const headerChromeRef = useSiteHeaderOffset<HTMLDivElement>();
   const pricing = getPricingState();
 
   const currentSchedule = activeDay === 1 ? conferenceData.schedule.day1 : conferenceData.schedule.day2;
@@ -113,50 +119,54 @@ export default function CAMMConference2027() {
   return (
     <div className="min-h-screen bg-[#040811] overflow-x-hidden w-full">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 glassmorphism hairline-b">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] sm:h-[76px] flex items-center justify-between">
-          <Link href="#home" className="flex items-center gap-3.5">
-            <Image
-              src={conferenceData.logo}
-              alt="CAMM Conference 2027"
-              width={140}
-              height={40}
-              className="h-8 sm:h-10 w-auto max-w-[160px] object-contain"
-              priority
-            />
-          </Link>
+      <div className="fixed top-0 left-0 right-0 z-50">
+        <div ref={headerChromeRef}>
+          <RescheduleBanner />
+          <header className="glassmorphism hairline-b">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] sm:h-[76px] flex items-center justify-between">
+              <Link href="#home" className="flex items-center gap-3.5">
+                <Image
+                  src={conferenceData.logo}
+                  alt="CAMM Conference 2027"
+                  width={140}
+                  height={40}
+                  className="h-8 sm:h-10 w-auto max-w-[160px] object-contain"
+                  priority
+                />
+              </Link>
 
-          <nav className="hidden lg:flex items-center gap-8">
-            {conferenceData.navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-xs font-semibold tracking-[0.16em] uppercase text-[#A9BCD0] hover:text-white transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+              <nav className="hidden lg:flex items-center gap-8">
+                {conferenceData.navigation.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="text-xs font-semibold tracking-[0.16em] uppercase text-[#A9BCD0] hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
 
-          <div className="flex items-center gap-4">
-            <a
-              href={conferenceData.registration.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex btn-outline-accent"
-            >
-              Register Now
-            </a>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-white hover:text-[#8ECAE6] transition-colors"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+              <div className="flex items-center gap-4">
+                <a
+                  href={conferenceData.registration.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:flex btn-outline-accent"
+                >
+                  Register Now
+                </a>
+                <button
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="lg:hidden p-2 text-white hover:text-[#8ECAE6] transition-colors"
+                  aria-label="Toggle menu"
+                >
+                  {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                </button>
+              </div>
+            </div>
+          </header>
         </div>
-
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="lg:hidden glassmorphism hairline-t">
@@ -182,16 +192,17 @@ export default function CAMMConference2027() {
             </nav>
           </div>
         )}
-      </header>
+      </div>
 
       {/* Hero Section with Cinema Video Dock */}
       <section
         id="home"
-        className="relative pt-[68px] sm:pt-[76px]"
+        className="relative"
         style={{
           background: `linear-gradient(180deg, rgba(4,8,17,0.42) 0%, rgba(4,8,17,0.78) 70%, #040811 100%), url('/mockup-assets/hero-bg.jpg') center/cover no-repeat`,
         }}
       >
+        <RescheduleBannerSpacer />
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 sm:pt-16 pb-8 sm:pb-11 text-center">
           {/* Eyebrow */}
           <div className="text-[11px] sm:text-[13px] font-bold tracking-[0.14em] sm:tracking-[0.24em] text-[#8ECAE6] uppercase mb-3">
@@ -312,7 +323,7 @@ export default function CAMMConference2027() {
             {/* Timeline: dedicated 12px rail keeps dots on the spine, clear of time text */}
             <div
               id="schedule-timeline"
-              className="relative min-w-0 scroll-mt-[88px] sm:scroll-mt-[96px]"
+              className="relative min-w-0 scroll-mt-5"
               data-timeline
             >
               <div className="timeline-spine-line" aria-hidden="true" data-timeline-spine />
@@ -394,7 +405,7 @@ export default function CAMMConference2027() {
             {selectedEvent && selectedEvent.isBreakout && selectedEvent.sessions && (
               <div
                 id="breakout-matrix"
-                className="matrix-card mb-6 min-w-0 scroll-mt-[88px] sm:scroll-mt-[96px]"
+                className="matrix-card mb-6 min-w-0 scroll-mt-5"
               >
                 <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                   <div className="text-[10px] sm:text-xs font-extrabold tracking-[0.12em] sm:tracking-[0.16em] text-[#8ECAE6] uppercase break-words">

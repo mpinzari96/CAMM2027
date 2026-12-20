@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --site-header-offset: 68px;
   /* Option C Deep Obsidian Color Palette */
   --background: #040811;
   --background-secondary: #070E1B;
@@ -44,6 +45,13 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   max-width: 100vw;
+  scroll-padding-top: var(--site-header-offset, 76px);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --site-header-offset: 76px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
