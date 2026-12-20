@@ -23,8 +23,9 @@ export function RescheduleBanner() {
           🚨 IMPORTANT ANNOUNCEMENT 🚨
         </p>
         <p className="mx-auto mt-1.5 max-w-3xl text-center text-[13px] leading-relaxed break-words text-[#F3E6C8] sm:text-sm">
-          The CAMM Conference has been rescheduled to April 16–17, which are the
-          new dates for the event. Please adjust your availability accordingly,
+          The CAMM Conference has been rescheduled to{" "}
+          <strong className="whitespace-nowrap font-bold text-[15px] sm:text-base">April 16–17</strong>,
+          which are the new dates for the event. Please adjust your availability accordingly,
           and we look forward to seeing everyone in April!
         </p>
       </div>
