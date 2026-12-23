@@ -560,7 +560,7 @@ export default function CAMMConference2027() {
                         )}
                         {isPast && (
                           <span className="inline-block mb-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-[0.14em] uppercase text-[#6E849B] border border-[rgba(255,255,255,0.08)]">
-                            Ended January 2
+                            Ended March 1
                           </span>
                         )}
                         <div

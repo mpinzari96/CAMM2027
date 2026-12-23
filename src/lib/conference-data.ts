@@ -25,20 +25,20 @@ export const conferenceData = {
   registration: {
     url: "https://subsplash.com/bbc-ca/lb/ev/+sqbrrkp/register",
     isOpen: true,
-    urgencyLine: "Price increases to $250 on January 2",
+    urgencyLine: "Price increases to $250 on March 1",
     tiers: [
       {
         id: "early" as const,
         price: 199,
         priceLabel: "$199",
-        windowLabel: "October 31 – January 2",
+        windowLabel: "October 31 – March 1",
         detail: "Early registration",
       },
       {
         id: "regular" as const,
         price: 250,
         priceLabel: "$250",
-        windowLabel: "January 2 – April 16",
+        windowLabel: "March 1 – April 16",
         detail: "Standard registration",
       },
     ],
@@ -376,7 +376,7 @@ export const conferenceData = {
     {
       question: "How much does registration cost?",
       answer:
-        "Early registration is $199 from October 31 through January 2. The price increases to $250 on January 2, through April 16.",
+        "Early registration is $199 from October 31 through March 1. The price increases to $250 on March 1, through April 16.",
     },
     {
       question: "Are meals included in registration?",
@@ -424,7 +424,7 @@ function localDay(year: number, month: number, day: number) {
 export function getPricingState(now = new Date()): PricingState {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const earlyStart = localDay(2026, 10, 31);
-  const cutover = localDay(2027, 1, 2);
+  const cutover = localDay(2027, 3, 1);
 
   if (today < earlyStart) {
     return {
@@ -445,6 +445,6 @@ export function getPricingState(now = new Date()): PricingState {
   return {
     highlightedId: "regular",
     badge: "Current price",
-    urgencyLine: "Early registration ended January 2. Current price is $250 through April 16.",
+    urgencyLine: "Early registration ended March 1. Current price is $250 through April 16.",
   };
 }
